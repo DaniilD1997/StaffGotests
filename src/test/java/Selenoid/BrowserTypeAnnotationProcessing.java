@@ -76,7 +76,7 @@ public class BrowserTypeAnnotationProcessing implements BeforeAllCallback, Befor
         selenoidOptions.put("enableVideo", true);
         capabilities.setCapability("selenoid:options", selenoidOptions);
         capabilities.merge(getCaps(browserType));
-        RemoteWebDriver remoteWebDriver = new RemoteWebDriver(new URL(System.getenv("host")), capabilities);
+        RemoteWebDriver remoteWebDriver = new RemoteWebDriver(new URL("http://localhost:4444/wd/hub"), capabilities);
         remoteWebDriver.setFileDetector(new LocalFileDetector());
         return remoteWebDriver;
     }

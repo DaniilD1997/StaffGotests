@@ -7,13 +7,11 @@ import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.WebDriverRunner;
 import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
-import io.qameta.allure.Story;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
-@BrowserType(browser = BrowserType.Browser.CHROME, isRemote = false)
-@Story("Переключение темы")
+@BrowserType(browser = BrowserType.Browser.CHROME, isRemote = true)
 public class UIGoStaffTest {
     GoStaffMainPage goStaffMainPage = new GoStaffMainPage();
 
@@ -32,7 +30,6 @@ public class UIGoStaffTest {
     @Test
     @DisplayName("Восстановление пароля")
     @Severity(SeverityLevel.NORMAL)
-    @Story("Окно регистрации")
     public void resetPasswordTest(){
         String extendedEmail = "test@mail.ru";
         String expectedText = "Сообщение успешно отправлено на указанный электронный адрес";
@@ -43,17 +40,16 @@ public class UIGoStaffTest {
                 .assertResetPassword(expectedText);
     }
 
-//    @Test
-//    @DisplayName("Изменение темы страницы на тёмную")
-//    @Story("Переключение темы")
-//    @Severity(SeverityLevel.MINOR)
-//    public void switchThemeTest(){
-//        String color = "dark";
-//        String propertyName = "color-scheme";
-//        goStaffMainPage.listTopics()
-//                .darkTheme()
-//                .assertPageColor(propertyName, color);
-//    }
+    @Test
+    @DisplayName("Изменение темы страницы на тёмную")
+    @Severity(SeverityLevel.MINOR)
+    public void switchThemeTest(){
+        String color = "dark";
+        String propertyName = "color-scheme";
+        goStaffMainPage.listTopics()
+                .darkTheme()
+                .assertPageColor(propertyName, color);
+    }
 
     @ParameterizedTest
     @CsvSource({"Повар","Горничная","Администратор"})
@@ -93,7 +89,6 @@ public class UIGoStaffTest {
     @Test
     @DisplayName("Обязательность заполнения логина")
     @Severity(SeverityLevel.MINOR)
-    @Story("Окно регистрации")
     public void registrationTest(){
         String errorText = "Обязательное поле";
         goStaffMainPage.resetLKTest()
