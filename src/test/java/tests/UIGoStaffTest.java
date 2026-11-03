@@ -11,7 +11,7 @@ import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
-@BrowserType(browser = BrowserType.Browser.CHROME, isRemote = true)
+@BrowserType(browser = BrowserType.Browser.CHROME, isRemote = false)
 public class UIGoStaffTest {
     GoStaffMainPage goStaffMainPage = new GoStaffMainPage();
 
