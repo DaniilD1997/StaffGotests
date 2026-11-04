@@ -15,7 +15,7 @@ timeout(5) {
         ./gradlew clean test || echo
         ''')
 
-        archiveArtifacts(artifacts: "src/test/resources/FailedTests.txt")
+        archiveArtifacts(artifacts: "src\test\resources\FailedTests.txt")
 
         allure([
                 includeProperties: false,
