@@ -10,7 +10,7 @@ timeout(5) {
         ]
 
         labelledShell(label: 'Rut tests', script: '''
-        mkdir newfolder
+        mkdir folderTests
         chmod +x gradlew
         ./gradlew clean test || echo
         ''')
