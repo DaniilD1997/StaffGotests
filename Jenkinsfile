@@ -1,5 +1,28 @@
 timeout(5) {
     node("windowsAgent") {
-        echo "testtext"
+        checkout scm: [
+                    $class: 'GitSCM',
+                    branches: [[name: 'New-branch']],
+                    userRemoteConfigs:[[
+                            credentialsId: '4b8b6c4e-6010-4dbf-9742-0094dbc621ed',
+                            url: 'git@gitlab.com:staff-go/staffgotests.git'
+                    ]]
+        ]
+
+        labelledShell(label: 'Rut tests', script: '''
+        mkdir newfolder
+        chmod +x gradlew
+        ./gradlew clean test || echo
+        ''')
+
+        archiveArtifacts(artifacts: "src/test/resources/FailedTests.txt")
+
+        allure([
+                includeProperties: false,
+                jdk: '',
+                properties: [],
+                reportBuildPolicy: 'ALWAYS',
+                results: [[path: 'build/allure-results']]
+        ])
     }
 }
