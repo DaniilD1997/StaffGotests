@@ -51,18 +51,9 @@ public class BrowserTypeAnnotationProcessing implements BeforeAllCallback, Befor
         if (methodAnnotation != null) {
             if(methodAnnotation.isRemote()){
                 RemoteWebDriver remoteWebDriver = createSelenoidDriver(methodAnnotation);
-//                DesiredCapabilities capabilities = new DesiredCapabilities();
-//                Map<String, Object> selenoidOptions = new HashMap<>();
-//                selenoidOptions.put("enableVNC", true);
-//                selenoidOptions.put("enableVideo", true);
-//                capabilities.setCapability("selenoid:options", selenoidOptions);
-//                capabilities.merge(getCaps(methodAnnotation));
-                //WebDriverRunner.setWebDriver(new RemoteWebDriver(new URL("http://localhost:4444/wd/hub"), capabilities));
                 WebDriverRunner.setWebDriver(remoteWebDriver);
             }
             else {
-//                SelenideConfig config = new SelenideConfig().browser(methodAnnotation.browser().name().toLowerCase());
-//                SelenideDriver driver = new SelenideDriver(config);
                 WebDriver localWebDriver = createLocalDriver(methodAnnotation);
                 WebDriverRunner.setWebDriver(localWebDriver);
             }

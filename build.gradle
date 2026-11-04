@@ -24,6 +24,26 @@ dependencies {
     testImplementation("commons-io:commons-io:2.22.0")
 }
 
+tasks.register("myTags", Test.class) {
+    testLogging {
+        events "passed",  "skipped", "failed"
+    }
+    environment "host",  System.getProperty("host")
+    String fullTags = System.getProperty("customTags")
+    if (fullTags != null) {
+        String[] tags = fullTags.split(",")
+        useJUnitPlatform {
+            for (String tag : tags) {
+                includeTags.add(tag)
+            }
+        }
+    }
+}
+
 test {
+    environment "host", System.getProperty("host")
     useJUnitPlatform()
+    testLogging {
+        events "passed", "skipped", "failed"
+    }
 }

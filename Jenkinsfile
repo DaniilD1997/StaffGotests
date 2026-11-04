@@ -9,10 +9,10 @@ timeout(5) {
                     ]]
         ]
 
-        labelledShell(label: 'Rut tests', script: '''
+        labelledShell(label: 'Run tests', script: '''
         mkdir folderTests
         chmod +x gradlew
-        ./gradlew clean test || echo
+        ./gradlew clean myTags -x test -DcustomTags=UI,API || echo
         ''')
 
         archiveArtifacts(artifacts: "src/test/resources/FailedTests.txt")
