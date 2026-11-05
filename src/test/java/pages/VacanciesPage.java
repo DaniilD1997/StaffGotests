@@ -19,7 +19,7 @@ public class VacanciesPage {
     private SelenideElement fieldListActivity = $x("//input[@placeholder=\"Выберите из списка\"]");
     private SelenideElement btnListActivity = $x("//i[@class=\"tabler-chevron-down v-icon notranslate v-theme--light v-icon--size-default v-icon--clickable v-autocomplete__menu-icon\"]");
     private SelenideElement searchString = $x("//div[@class=\"v-field__field\"]//input");
-    private SelenideElement imageCover = $x("//img[@class=\"v-img__img v-img__img--cover\"]");
+    private SelenideElement imageCover = $x("//div[contains(@class, 'v-responsive')]");
     private SelenideElement typeWork = $x("//button[text()=' Тип трудоустройства ']");
     private SelenideElement btnTypeWork = $x("//input[@aria-label=\"По трудовому кодексу РФ\"]");
     private SelenideElement location = $x("//button[text()=' Локация ']");
@@ -47,7 +47,7 @@ public class VacanciesPage {
     }
 
     public VacanciesPage setFilterIncome(){
-        imageCover.should(visible, Duration.ofSeconds(30));
+        imageCover.should(visible, Duration.ofSeconds(15));
         btnNotIncome.click();
         return this;
     }
