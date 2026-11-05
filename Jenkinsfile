@@ -1,4 +1,4 @@
-timeout(5) {
+timeout(15) {
     node("windowsAgent") {
         checkout scm: [
                     $class: 'GitSCM',
