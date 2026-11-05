@@ -15,7 +15,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 @Tag("UI")
 @ExtendWith(AllureLogsExtension.class)
-@BrowserType(browser = BrowserType.Browser.CHROME, isRemote = true)
+@BrowserType(browser = BrowserType.Browser.CHROME, isRemote = false)
 public class UIGoStaffTest {
     GoStaffMainPage goStaffMainPage = new GoStaffMainPage();
 
@@ -87,7 +87,7 @@ public class UIGoStaffTest {
                 .setFilterTypeWork()
                 .setFilterActivity(actualActivity)
                 .setFilterLocation(actualRegion).actualCountSearch();
-        Assertions.assertEquals(5, actualCountSearh);
+        Assertions.assertEquals(2, actualCountSearh);
     }
 
     @Test

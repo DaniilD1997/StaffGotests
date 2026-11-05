@@ -3,7 +3,11 @@ package pages;
 import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.SelenideElement;
 
+import java.time.Duration;
+
 import static com.codeborne.selenide.Condition.*;
+import static com.codeborne.selenide.ScrollIntoViewOptions.Block.end;
+import static com.codeborne.selenide.ScrollIntoViewOptions.instant;
 import static com.codeborne.selenide.Selenide.*;
 
 public class GoStaffMainPage {
@@ -12,7 +16,8 @@ public class GoStaffMainPage {
     private SelenideElement mailBox = $x("//input[@class=\"v-field__input\"]");
     private SelenideElement btnSendStatus = $x("//button[@class=\"v-btn v-btn--block v-btn--elevated v-theme--light bg-primary v-btn--density-default v-btn--size-default v-btn--variant-elevated\"]");
     private SelenideElement sendOS = $x("//p[@class=\"text-center text-success text-body-1 mb-0\"]");
-    private SelenideElement btnTheme = $x("//button[@class=\"v-btn v-btn--icon v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-text me-3\"]//i");
+    private SelenideElement btnTheme = $x("//i[contains(@class, 'tabler-device-laptop')]");
+    private SelenideElement listTheme = $x("//div[contains(@class, 'v-overlay')]");
     private SelenideElement btnDarkTheme = $x("//div[@class='v-list-item v-list-item--link v-theme--light v-list-item--density-compact v-list-item--one-line rounded-0 v-list-item--variant-text text-capitalize'][2]");
     private SelenideElement checkColor =   $(":root");
     private SelenideElement btnOpenNewsFeed = $x("//span[text()=' Все новости ']");
@@ -25,8 +30,9 @@ public class GoStaffMainPage {
     private SelenideElement fieldCircles = $x("//ul[@class=\"circles\"]");
 
 
+
     public GoStaffMainPage resetLKTest(){
-        fieldCircles.should(visible);
+        fieldCircles.should(visible,enabled);
         btnLK.click();
         return this;
 
@@ -52,6 +58,7 @@ public class GoStaffMainPage {
     }
 
     public GoStaffMainPage listTopics(){
+        fieldCircles.should(visible);
         btnTheme.click();
         return this;
     }

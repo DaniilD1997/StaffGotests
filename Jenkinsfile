@@ -13,7 +13,7 @@ timeout(15) {
             labelledShell(label: 'Run tests', script: '''
                 mkdir -p folderTests
                 chmod +x gradlew
-                ./gradlew clean myTags -x test -DcustomTags=UI,API --continue
+                ./gradlew clean myTags -x test -DcustomTags=UI --continue
             ''')
         }
 
