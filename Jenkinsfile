@@ -9,11 +9,13 @@ timeout(5) {
                     ]]
         ]
 
-        labelledShell(label: 'Run tests', script: '''
-        mkdir -p folderTests
-        chmod +x gradlew
-        ./gradlew clean myTags -x test -DcustomTags=UI,API || echo
-        ''')
+        catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
+            labelledShell(label: 'Run tests', script: '''
+                mkdir -p folderTests
+                chmod +x gradlew
+                ./gradlew clean myTags -x test -DcustomTags=UI,API --continue
+            ''')
+        }
 
         archiveArtifacts(artifacts: "src/test/resources/FailedTests.txt")
 
