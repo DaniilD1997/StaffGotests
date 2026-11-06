@@ -23,6 +23,7 @@ public class UIGoStaffTest {
     public static void setWindowBrowser(){
         Configuration.browserSize = "1920x1080";
 
+
     }
 
     @BeforeEach
@@ -86,7 +87,8 @@ public class UIGoStaffTest {
                 .setFilterIncome()
                 .setFilterTypeWork()
                 .setFilterActivity(actualActivity)
-                .setFilterLocation(actualRegion).actualCountSearch();
+                .setFilterLocation(actualRegion)
+                .actualCountSearch();
         Assertions.assertEquals(2, actualCountSearh);
     }
 

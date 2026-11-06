@@ -24,7 +24,7 @@ public class VacanciesPage {
     private SelenideElement btnTypeWork = $x("//input[@aria-label=\"По трудовому кодексу РФ\"]");
     private SelenideElement location = $x("//button[text()=' Локация ']");
     private SelenideElement placeholderSub = $x("(//label[text()='Субъект РФ'])[1]");
-    private SelenideElement btnLocation = $x("(//input[@role=\"combobox\"])[2]");
+    private SelenideElement btnLocation = $x("//div[@class=\"v-input v-input--horizontal v-input--center-affix v-input--density-comfortable v-theme--light v-locale--is-ltr v-text-field v-autocomplete v-autocomplete--single\"]");
     private SelenideElement btnNotIncome = $x("//input[@aria-label=\"Доход указан\"]");
     private ElementsCollection listLocation = $$("div.v-list-item-title");
 
@@ -71,7 +71,7 @@ public class VacanciesPage {
         location.click();
         placeholderSub.shouldBe(visible);
         btnLocation.scrollIntoView(instant().block(end));
-        btnLocation.scrollTo().click();
+        btnLocation.click();
         listLocation.find(Condition.text(region)).click();
         return this;
     }
