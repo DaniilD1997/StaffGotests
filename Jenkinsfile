@@ -10,16 +10,10 @@ timeout(15) {
         ]
 
         catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
-         script {
-                            if (isUnix()) {
-                                sh 'export LANG=en_US.UTF-8'
-                            } else {
-                                bat 'chcp 65001'
-                            }
-                        }
             labelledShell(label: 'Run tests', script: '''
                 mkdir -p folderTests
                 chmod +x gradlew
+                chcp 65001
                 ./gradlew clean myTags -x test -DcustomTags=UI --continue
             ''')
         }
