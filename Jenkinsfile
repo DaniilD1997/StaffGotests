@@ -13,7 +13,7 @@ timeout(15) {
         catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
             withEnv(['JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8']) {
             labelledShell(label: 'Run tests', script: '''
-                gradlew.bat --stop
+                ./gradlew --stop
                 mkdir -p folderTests
                 chmod +x gradlew
                 ./gradlew clean myTags -x test -DcustomTags=UI --continue
