@@ -79,6 +79,7 @@ public class GoStaffMainPage {
 
     public VacanciesPage openVacanciesPage(){
         btnVacancies.click();
+        executeJavaScript("document.body.style.zoom = '100%'");
         return new VacanciesPage();
     }
 
