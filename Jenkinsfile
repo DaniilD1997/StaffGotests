@@ -13,7 +13,8 @@ timeout(15) {
         ]
 
         catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
-            labelledShell(label: 'Run tests', script: '''
+            bat label: 'Run tests', script: '''
+                chcp 65001
                 mkdir -p folderTests
                 chmod +x gradlew
                 ./gradlew clean myTags -x test -DcustomTags=UI --continue
