@@ -1,8 +1,8 @@
 timeout(15) {
     node("windowsAgent") {
         environment {
-            JAVA_TOOL_OPTIONS = '-Dfile.encoding=UTF-8'
-        }
+                JAVA_TOOL_OPTIONS = '-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8'
+            }
         checkout scm: [
                     $class: 'GitSCM',
                     branches: [[name: 'New-branch']],
@@ -13,8 +13,7 @@ timeout(15) {
         ]
 
         catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
-            bat label: 'Run tests', script: '''
-                chcp 65001
+            labelledShell(label: 'Run tests', script: '''
                 mkdir -p folderTests
                 chmod +x gradlew
                 ./gradlew clean myTags -x test -DcustomTags=UI --continue
