@@ -28,7 +28,7 @@ public class AllureLogsAttachment {
        if (browser.equals("chrome")){
             return String.join("\n", Selenide.getWebDriverLogs(LogType.BROWSER));
        }
-       return null;
+       return "";
     }
 
 }

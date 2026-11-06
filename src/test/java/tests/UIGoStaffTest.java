@@ -3,6 +3,7 @@ package tests;
 import Selenoid.AllureLogsExtension;
 import Selenoid.BrowserType;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.openqa.selenium.chrome.ChromeOptions;
 import pages.GoStaffMainPage;
 import com.codeborne.selenide.Configuration;
 import com.codeborne.selenide.Selenide;
@@ -13,6 +14,8 @@ import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
+import java.util.Map;
+
 @Tag("UI")
 @ExtendWith(AllureLogsExtension.class)
 @BrowserType(browser = BrowserType.Browser.CHROME, isRemote = false)
@@ -22,8 +25,9 @@ public class UIGoStaffTest {
     @BeforeAll
     public static void setWindowBrowser(){
         Configuration.browserSize = "1920x1080";
-
-
+        ChromeOptions options = new ChromeOptions();
+        options.setCapability("goog:loggingPrefs", Map.of("browser", "ALL"));
+        Configuration.browserCapabilities = options;
     }
 
     @BeforeEach
