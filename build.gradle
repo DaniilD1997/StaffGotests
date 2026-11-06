@@ -40,11 +40,6 @@ tasks.register("myTags", Test.class) {
     }
 }
 
-tasks.withType(Test).configureEach {
-    systemProperty 'file.encoding', 'UTF-8'
-    systemProperty 'stdout.encoding', 'UTF-8'
-}
-
 test {
     environment "host", System.getProperty("host")
     useJUnitPlatform()
