@@ -13,7 +13,7 @@ timeout(15) {
             labelledShell(label: 'Run tests', script: '''
                 mkdir -p folderTests
                 chmod +x gradlew
-                chcp 65001
+                bat 'chcp 65001'
                 ./gradlew clean myTags -x test -DcustomTags=UI --continue
             ''')
         }
