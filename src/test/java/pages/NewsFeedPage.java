@@ -7,10 +7,10 @@ import static com.codeborne.selenide.Selenide.*;
 
 public class NewsFeedPage {
     private SelenideElement viewsCount = $x("//span[@class=\"text-secondary text-body-1\"]");
-    private SelenideElement btnCheckOneNews = $x("//span[text()='Подробнее... ']");
+    private SelenideElement btnCheckNews = $x("//span[text()='Подробнее... ']");
 
     public NewsFeedPage clickBtnNews(){
-        btnCheckOneNews.click();
+        btnCheckNews.click();
         return this;
     }
 
