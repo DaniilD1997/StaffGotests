@@ -41,7 +41,7 @@ public class UIGoStaffTest {
     @Severity(SeverityLevel.NORMAL)
     public void resetPasswordTest(){
         String extendedEmail = "test@mail.ru";
-        String expectedText = "Сообщение успешно отправлено на указанный электронный адрес";
+        String expectedText = "Сообщение успешно отправлено на указанный электронный адрес1";
         goStaffMainPage.resetLKTest()
                 .clickResetPassword()
                 .checkMailBox(extendedEmail)
