@@ -1,5 +1,8 @@
 timeout(15) {
     node("windowsAgent") {
+        environment {
+            JAVA_TOOL_OPTIONS = '-Dfile.encoding=UTF-8'
+        }
         checkout scm: [
                     $class: 'GitSCM',
                     branches: [[name: 'New-branch']],
@@ -13,7 +16,6 @@ timeout(15) {
             labelledShell(label: 'Run tests', script: '''
                 mkdir -p folderTests
                 chmod +x gradlew
-                bat 'chcp 65001'
                 ./gradlew clean myTags -x test -DcustomTags=UI --continue
             ''')
         }
