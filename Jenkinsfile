@@ -1,3 +1,5 @@
+currentBuild.displayName = "${BRANCH} ${TAGS}"
+
 timeout(15) {
     node("windowsAgent") {
 
