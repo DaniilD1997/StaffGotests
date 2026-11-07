@@ -8,6 +8,7 @@ import org.junit.jupiter.api.extension.ExtensionContext;
 
 import java.io.File;
 import java.lang.reflect.Method;
+import java.nio.charset.StandardCharsets;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -27,7 +28,7 @@ public class FailListener implements AfterTestExecutionCallback {
     public static void saveFailedTests() {
         String output = System.getProperty("user.dir") + "/src/test/resources/FailedTests.txt";
         String result = String.join(" ", failedTestNames);
-        FileUtils.writeStringToFile(new File(output), result);
+        FileUtils.writeStringToFile(new File(output), result, StandardCharsets.UTF_8);
     }
 
 
