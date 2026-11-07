@@ -30,6 +30,4 @@ public class FailListener implements AfterTestExecutionCallback {
         String result = String.join(" ", failedTestNames);
         FileUtils.writeStringToFile(new File(output), result, StandardCharsets.UTF_8);
     }
-
-
 }
