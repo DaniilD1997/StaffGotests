@@ -27,7 +27,7 @@ public class FailListener implements AfterTestExecutionCallback {
 
     @SneakyThrows
     public static void saveFailedTests() {
-        String output = System.getProperty("user.dir") + "/src/test/resources/FailedTests.txt";
+        String output = System.getProperty("user.dir") + "src/test/resources/FailedTests.txt";
         String result = String.join(" ", failedTestNames);
         if (!failedTestNames.isEmpty()) {
             FileUtils.writeStringToFile(new File(output), result, StandardCharsets.UTF_8);

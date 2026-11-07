@@ -1,7 +1,7 @@
 currentBuild.displayName = "${BRANCH} ${TAGS}"
-
+def nodeName = "${NODE}"
 timeout(15) {
-    node("windowsAgent") {
+    node(nodeName) {
 
         checkout scm: [
                     $class: 'GitSCM',
