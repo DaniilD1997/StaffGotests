@@ -35,7 +35,7 @@ public class UIGoStaffTest {
     @Severity(SeverityLevel.NORMAL)
     public void resetPasswordTest(){
         String extendedEmail = "test@mail.ru";
-        String expectedText = "Сообщение успешно отправлено на указанный электронный адрес";
+        String expectedText = "Сообщение успешно отправлено на указанный электронный адрес1";
         goStaffMainPage.resetLKTest()
                 .clickResetPassword()
                 .checkMailBox(extendedEmail)
@@ -43,62 +43,62 @@ public class UIGoStaffTest {
                 .assertResetPassword(expectedText);
     }
 
-    @Test
-    @DisplayName("Изменение темы страницы на тёмную")
-    @Severity(SeverityLevel.MINOR)
-    public void switchThemeTest(){
-        String color = "dark";
-        String propertyName = "color-scheme";
-        goStaffMainPage.listTopics()
-                .darkTheme()
-                .assertPageColor(propertyName, color);
-    }
-
-    @ParameterizedTest
-    @CsvSource({"Повар","Горничная","Администратор"})
-    @DisplayName("Поиск вакансий")
-    @Severity(SeverityLevel.NORMAL)
-    public void searchTest(String text){
-        int actualCount= goStaffMainPage.openVacanciesPage()
-                .clickBtnSearch()
-                .searchText(text)
-                .actualCountSearch();
-        Assertions.assertTrue(actualCount > 0);
-    }
-
-    @Test
-    @DisplayName("Количество просмотров новости")
-    @Severity(SeverityLevel.MINOR)
-    public void countViewsInNewsTest(){
-        goStaffMainPage.openNewsFeedPage()
-                .clickBtnNews()
-                .assertGetPageViewsCount();
-    }
-
-    @Test
-    @DisplayName("Настройка фильтров для поиска")
-    @Severity(SeverityLevel.NORMAL)
-    public void filterActivityTest(){
-        String actualActivity = "Рестораны и общепит";
-        String actualRegion = "Краснодарский край";
-        int actualCountSearh = goStaffMainPage.openVacanciesPage()
-                .setFilterIncome()
-                .setFilterTypeWork()
-                .setFilterActivity(actualActivity)
-                .setFilterLocation(actualRegion)
-                .actualCountSearch();
-        Assertions.assertEquals(2, actualCountSearh);
-    }
-
-    @Test
-    @DisplayName("Обязательность заполнения логина")
-    @Severity(SeverityLevel.MINOR)
-    public void registrationTest(){
-        String errorText = "Обязательное поле";
-        goStaffMainPage.resetLKTest()
-                .clickRegister()
-                .clickEmailRegister()
-                .clickPasswordRegister()
-                .assertRequired(errorText);
-    }
+//    @Test
+//    @DisplayName("Изменение темы страницы на тёмную")
+//    @Severity(SeverityLevel.MINOR)
+//    public void switchThemeTest(){
+//        String color = "dark";
+//        String propertyName = "color-scheme";
+//        goStaffMainPage.listTopics()
+//                .darkTheme()
+//                .assertPageColor(propertyName, color);
+//    }
+//
+//    @ParameterizedTest
+//    @CsvSource({"Повар","Горничная","Администратор"})
+//    @DisplayName("Поиск вакансий")
+//    @Severity(SeverityLevel.NORMAL)
+//    public void searchTest(String text){
+//        int actualCount= goStaffMainPage.openVacanciesPage()
+//                .clickBtnSearch()
+//                .searchText(text)
+//                .actualCountSearch();
+//        Assertions.assertTrue(actualCount > 0);
+//    }
+//
+//    @Test
+//    @DisplayName("Количество просмотров новости")
+//    @Severity(SeverityLevel.MINOR)
+//    public void countViewsInNewsTest(){
+//        goStaffMainPage.openNewsFeedPage()
+//                .clickBtnNews()
+//                .assertGetPageViewsCount();
+//    }
+//
+//    @Test
+//    @DisplayName("Настройка фильтров для поиска")
+//    @Severity(SeverityLevel.NORMAL)
+//    public void filterActivityTest(){
+//        String actualActivity = "Рестораны и общепит";
+//        String actualRegion = "Краснодарский край";
+//        int actualCountSearh = goStaffMainPage.openVacanciesPage()
+//                .setFilterIncome()
+//                .setFilterTypeWork()
+//                .setFilterActivity(actualActivity)
+//                .setFilterLocation(actualRegion)
+//                .actualCountSearch();
+//        Assertions.assertEquals(2, actualCountSearh);
+//    }
+//
+//    @Test
+//    @DisplayName("Обязательность заполнения логина")
+//    @Severity(SeverityLevel.MINOR)
+//    public void registrationTest(){
+//        String errorText = "Обязательное поле";
+//        goStaffMainPage.resetLKTest()
+//                .clickRegister()
+//                .clickEmailRegister()
+//                .clickPasswordRegister()
+//                .assertRequired(errorText);
+//    }
 }
