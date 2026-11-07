@@ -15,7 +15,6 @@ timeout(15) {
         catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
             withEnv(['JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8']) {
             labelledShell(label: 'Run tests', script: '''
-                sh 'rm -f src/test/resources/FailedTests.txt'
                 ./gradlew --stop
                 mkdir -p folderTests
                 chmod +x gradlew
