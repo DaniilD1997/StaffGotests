@@ -75,20 +75,20 @@ public class UIGoStaffTest {
 //                .assertGetPageViewsCount();
 //    }
 //
-//    @Test
-//    @DisplayName("Настройка фильтров для поиска")
-//    @Severity(SeverityLevel.NORMAL)
-//    public void filterActivityTest(){
-//        String actualActivity = "Рестораны и общепит";
-//        String actualRegion = "Краснодарский край";
-//        int actualCountSearh = goStaffMainPage.openVacanciesPage()
-//                .setFilterIncome()
-//                .setFilterTypeWork()
-//                .setFilterActivity(actualActivity)
-//                .setFilterLocation(actualRegion)
-//                .actualCountSearch();
-//        Assertions.assertEquals(2, actualCountSearh);
-//    }
+    @Test
+    @DisplayName("Настройка фильтров для поиска")
+    @Severity(SeverityLevel.NORMAL)
+    public void filterActivityTest(){
+        String actualActivity = "Рестораны и общепит";
+        String actualRegion = "Краснодарский край";
+        int actualCountSearch = goStaffMainPage.openVacanciesPage()
+                .setFilterIncome()
+                .setFilterTypeWork()
+                .setFilterActivity(actualActivity)
+                .setFilterLocation(actualRegion)
+                .actualCountSearch();
+        Assertions.assertEquals(2, actualCountSearch);
+    }
 //
 //    @Test
 //    @DisplayName("Обязательность заполнения логина")
