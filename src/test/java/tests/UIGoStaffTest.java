@@ -1,9 +1,6 @@
 package tests;
 
-import Selenoid.AllureLogsExtension;
 import Selenoid.BrowserType;
-import listener.FailListener;
-import org.junit.jupiter.api.extension.ExtendWith;
 import pages.GoStaffMainPage;
 import com.codeborne.selenide.Configuration;
 import com.codeborne.selenide.Selenide;
@@ -15,9 +12,8 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 @Tag("UI")
-@ExtendWith({AllureLogsExtension.class, FailListener.class})
 @BrowserType(browser = BrowserType.Browser.CHROME, isRemote = false)
-public class UIGoStaffTest {
+public class UIGoStaffTest extends BaseTest {
     GoStaffMainPage goStaffMainPage = new GoStaffMainPage();
 
     @BeforeAll
