@@ -52,7 +52,7 @@ public class UIGoStaffTest extends BaseTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"Повар","Горничная","Администратор"})
+    @CsvSource({"Повар","Горничная","Медсестра"})
     @DisplayName("Поиск вакансий")
     @Severity(SeverityLevel.NORMAL)
     public void searchTest(String text){
