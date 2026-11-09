@@ -1,0 +1,28 @@
+stages:
+  - tests
+  - allure
+
+Autotests-ui:
+  stage: tests
+  tags:
+    - windowsSelenideJob
+  allow_failure: true
+  script:
+    - ./gradlew clean myTags -x test -DcustomTags="UI" -Dhost="http://127.0.0.1:4444/wd/hub"
+    - exit 0
+  artifacts:
+    when: always
+    paths:
+      - build/allure-results
+
+Allure report:
+  stage: allure
+  tags:
+    - windowsSelenideJob
+  script:
+    - ./gradlew allureReport
+    - exit 0
+  artifacts:
+    when: always
+    paths:
+      - build/reports/allure-report/allureReport
