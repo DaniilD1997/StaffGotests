@@ -2,6 +2,9 @@ stages:
   - tests
   - allure
 
+variables:
+  JAVA_TOOL_OPTIONS: "-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8"
+
 Autotests-ui:
   stage: tests
   tags:
