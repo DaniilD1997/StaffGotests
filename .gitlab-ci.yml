@@ -24,6 +24,7 @@ Allure report:
     - windowsSelenideJob
   script:
     - ./gradlew allureReport
+    - echo "Allure report link" - https://${CI_PROJECT_NAMESPACE}.${CI_PAGES_DOMAIN}/-/${CI_PROJECT_NAME}/-/jobs/${CI_JOB_ID}/artifacts/build/reports/allure-report/allureReport/index.html"
     - exit 0
   artifacts:
     when: always
