@@ -11,7 +11,7 @@ Autotests-ui:
     - windowsSelenideJob
   allow_failure: true
   script:
-    - ./gradlew clean myTags -x test -DcustomTags="UI" -Dhost="http://127.0.0.1:4444/wd/hub"
+    - ./gradlew clean myTags -x test -DcustomTags="UI" -Dhost="http://127.0.0.1:4444/wd/hub" --no-daemon
     - exit 0
   artifacts:
     when: always
@@ -24,7 +24,7 @@ Allure report:
     - windowsSelenideJob
   script:
     - ./gradlew allureReport
-    - echo "Allure report link" - https://${CI_PROJECT_NAMESPACE}.${CI_PAGES_DOMAIN}/-/${CI_PROJECT_NAME}/-/jobs/${CI_JOB_ID}/artifacts/build/reports/allure-report/allureReport/index.html"
+    - echo "Allure report link - https://${CI_PROJECT_NAMESPACE}.${CI_PAGES_DOMAIN}/-/${CI_PROJECT_NAME}/-/jobs/${CI_JOB_ID}/artifacts/build/reports/allure-report/allureReport/index.html"
     - exit 0
   artifacts:
     when: always
