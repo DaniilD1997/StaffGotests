@@ -10,9 +10,14 @@ Autotests-ui:
   tags:
     - windowsSelenideJob
   allow_failure: true
+  before_script:
+    - docker-compose rm --force
   script:
-    - ./gradlew clean myTags -x test -DcustomTags="UI" -Dhost="http://127.0.0.1:4444/wd/hub" --no-daemon
-    - exit 0
+    - docker-compose build
+    - docker-compose up --exit-code-from autotests
+  after_script:
+    - docker cp autotestsContainers:/usr/workspace/build/allure-results build/allure-results
+    - docker-compose stop
   artifacts:
     when: always
     paths:
