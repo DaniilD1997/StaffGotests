@@ -11,13 +11,13 @@ Autotests-ui:
     - windowsSelenideJob
   allow_failure: true
   before_script:
-    - docker-compose rm --force
+    - docker compose rm --force
   script:
-    - docker-compose build
-    - docker-compose up --exit-code-from autotests
+    - docker compose build
+    - docker compose up --exit-code-from autotests
   after_script:
     - docker cp autotestsContainers:/usr/workspace/build/allure-results build/allure-results
-    - docker-compose stop
+    - docker compose stop
   artifacts:
     when: always
     paths:
