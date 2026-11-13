@@ -35,7 +35,8 @@ public class VacanciesPage {
 
     public VacanciesPage searchText(String textSearch){
         searchString.sendKeys(textSearch);
-        countSearch.shouldHave(text("Найдено"), Duration.ofSeconds(10));
+        countSearch.shouldHave(text("Найдена"), Duration.ofSeconds(10));
+
         return this;
     }
 

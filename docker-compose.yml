@@ -9,14 +9,14 @@ services:
     ports:
       - "4444:4444"
     environment:
-      OVERRIDE_VIDEO_OUTPUT_DIR: C:\Users\Даниил\.aerokube\selenoid\video
+#      OVERRIDE_VIDEO_OUTPUT_DIR: C:\Users\Даниил\.aerokube\selenoid\video
       DOCKER_API_VERSION: 1.44
     volumes:
       - ./:/usr/workspace
-      - C:\Users\Даниил\.aerokube\selenoid\video:/opt/selenoid/video
+#      - C:\Users\Даниил\.aerokube\selenoid\video:/opt/selenoid/video
       - /var/run/docker.sock:/var/run/docker.sock
     command: [ "-conf", "/usr/workspace/browsers.json",
-               "-video-output-dir", "/opt/selenoid/video",
+#              "-video-output-dir", "/opt/selenoid/video",
                "-container-network", "NetworkContainer",
                "-limit", "10",
                "-retry-count", "2" ]
