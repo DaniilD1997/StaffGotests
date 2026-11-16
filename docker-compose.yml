@@ -12,6 +12,7 @@ services:
     environment:
 #      OVERRIDE_VIDEO_OUTPUT_DIR: C:\Users\Даниил\.aerokube\selenoid\video
       DOCKER_API_VERSION: 1.44
+    attach: false
     volumes:
       - ./:/usr/workspace
 #      - C:\Users\Даниил\.aerokube\selenoid\video:/opt/selenoid/video
@@ -28,6 +29,7 @@ services:
       - selenoid
     ports:
       - "8080:8080"
+    attach: false
     command: [ "--selenoid-uri", "http://selenoid:4444" ]
   autotests:
     container_name: autotestsContainers
