@@ -61,13 +61,21 @@ public class BrowserTypeAnnotationProcessing implements BeforeAllCallback, Befor
     }
 
     private RemoteWebDriver createSelenoidDriver(BrowserType browserType) throws MalformedURLException {
+//        DesiredCapabilities capabilities = new DesiredCapabilities();
+//        Map<String, Object> selenoidOptions = new HashMap<>();
+//        selenoidOptions.put("enableVNC", true);
+//        capabilities.setCapability("selenoid:options", selenoidOptions);
+//        capabilities.merge(getCaps(browserType));
+//        RemoteWebDriver remoteWebDriver = new RemoteWebDriver(new URL("http://localhost:4444/wd/hub"), capabilities);
+//        remoteWebDriver.setFileDetector(new LocalFileDetector());
+//        return remoteWebDriver;
+        String hubUrl = System.getProperty("host", "http://localhost:4444/wd/hub");
         DesiredCapabilities capabilities = new DesiredCapabilities();
         Map<String, Object> selenoidOptions = new HashMap<>();
         selenoidOptions.put("enableVNC", true);
-        selenoidOptions.put("enableVideo", true);
         capabilities.setCapability("selenoid:options", selenoidOptions);
         capabilities.merge(getCaps(browserType));
-        RemoteWebDriver remoteWebDriver = new RemoteWebDriver(new URL("http://localhost:4444/wd/hub"), capabilities);
+        RemoteWebDriver remoteWebDriver = new RemoteWebDriver(new URL(hubUrl), capabilities);
         remoteWebDriver.setFileDetector(new LocalFileDetector());
         return remoteWebDriver;
     }
