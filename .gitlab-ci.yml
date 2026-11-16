@@ -12,6 +12,10 @@ Autotests-ui:
   allow_failure: true
   before_script:
     - docker-compose down --remove-orphans
+    - docker rm -f selenoid_gitlab_ci 2>$null
+    - docker rm -f selenoid_ui_gitlab_ci 2>$null
+    - docker rm -f autotestsContainers 2>$null
+    - $global:LASTEXITCODE = 0
   script:
     - docker-compose build
     - docker-compose up --exit-code-from autotests
