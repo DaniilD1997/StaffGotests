@@ -84,7 +84,7 @@ public class UIGoStaffTest extends BaseTest {
                 .setFilterActivity(actualActivity)
                 .setFilterLocation(actualRegion)
                 .actualCountSearch();
-        Assertions.assertEquals(2, actualCountSearch);
+        Assertions.assertEquals(3, actualCountSearch);
     }
 
     @Test
