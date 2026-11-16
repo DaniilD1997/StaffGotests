@@ -53,7 +53,7 @@ public class GoStaffMainPage {
     }
 
     public GoStaffMainPage listTopics(){
-        fieldCircles.should(visible);
+        fieldCircles.should(visible,enabled);
         btnTheme.click();
         return this;
     }
