@@ -15,7 +15,6 @@ Autotests-ui:
     - where.exe docker
     - docker version
   script:
-    -
     - docker compose build
     - docker compose up --exit-code-from autotests
   after_script:
