@@ -12,7 +12,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 @Tag("UI")
-@BrowserType(browser = BrowserType.Browser.CHROME, isRemote = true)
+@BrowserType(browser = BrowserType.Browser.CHROME, isRemote = false)
 public class UIGoStaffTest extends BaseTest {
     GoStaffMainPage goStaffMainPage = new GoStaffMainPage();
 
