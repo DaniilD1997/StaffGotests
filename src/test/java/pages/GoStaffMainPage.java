@@ -6,6 +6,7 @@ import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
 
 public class GoStaffMainPage {
+
     private SelenideElement btnLK= $x("//button[@class=\"v-btn v-btn--elevated v-theme--light bg-primary v-btn--density-default v-btn--size-default v-btn--variant-elevated app-customizer-toggler\"]");
     private SelenideElement btnResetPassword = $x("//a[@class=\"cursor-pointer text-primary\"]");
     private SelenideElement mailBox = $x("//input[@class=\"v-field__input\"]");
@@ -23,8 +24,6 @@ public class GoStaffMainPage {
     private SelenideElement btnSignUp = $x("//button[@class=\"v-btn v-btn--block v-btn--disabled v-theme--light bg-primary v-btn--density-default v-btn--size-default v-btn--variant-elevated\"]");
     private SelenideElement errorRegisterEmail = $x("(//div[@class=\"v-messages\"]//div[text()='Обязательное поле'])[1]");
     private SelenideElement fieldCircles = $x("//ul[@class=\"circles\"]");
-
-
 
     public GoStaffMainPage resetLKTest(){
         fieldCircles.should(visible,enabled);
@@ -100,9 +99,4 @@ public class GoStaffMainPage {
     public void assertRequired(String errorText){
         errorRegisterEmail.should(Condition.text(errorText));
     }
-
-
-
-
-
 }
