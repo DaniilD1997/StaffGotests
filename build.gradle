@@ -43,7 +43,9 @@ tasks.register("myTags", Test.class) {
 }
 
 test {
-    environment "host", System.getProperty("host")
+//    environment "host", System.getProperty("host")
+    systemProperty "selenide.remote", System.getProperty("host")
+    systemProperty "selenide.driverManagerEnabled", "false"
     useJUnitPlatform()
     testLogging {
         events "passed", "skipped", "failed"
