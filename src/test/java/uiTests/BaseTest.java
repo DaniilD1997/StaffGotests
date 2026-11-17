@@ -1,4 +1,4 @@
-package tests;
+package uiTests;
 
 import Selenoid.AllureLogsExtension;
 import listener.FailListener;

@@ -40,4 +40,4 @@ services:
     volumes:
       - ./:/usr/workspace
     command: >
-      sh -c "gradle clean myTags -x test -DcustomTags="UI" -Dhost=http://selenoid:4444/wd/hub"
+      sh -c "gradle clean myTags -x test -DcustomTags="UI,API" -Dhost=http://selenoid:4444/wd/hub"
