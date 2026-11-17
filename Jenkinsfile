@@ -22,6 +22,7 @@ timeout(15) {
             ''')
         }
     }
+
         archiveArtifacts(artifacts: "src/test/resources/FailedTests.txt")
 
         allure([

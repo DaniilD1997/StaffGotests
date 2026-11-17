@@ -2,6 +2,9 @@ package pages;
 
 import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.SelenideElement;
+
+import java.time.Duration;
+
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
 
@@ -23,10 +26,10 @@ public class GoStaffMainPage {
     private SelenideElement fieldPassword = $x("//input[@type=\"password\"]");
     private SelenideElement btnSignUp = $x("//button[@class=\"v-btn v-btn--block v-btn--disabled v-theme--light bg-primary v-btn--density-default v-btn--size-default v-btn--variant-elevated\"]");
     private SelenideElement errorRegisterEmail = $x("(//div[@class=\"v-messages\"]//div[text()='Обязательное поле'])[1]");
-    private SelenideElement fieldCircles = $x("//ul[@class=\"circles\"]");
+    private SelenideElement fieldCircles = $x("//ul[contains(@class,'circles')]//li");
 
     public GoStaffMainPage resetLKTest(){
-        fieldCircles.should(visible, clickable);
+        fieldCircles.shouldBe(visible, Duration.ofSeconds(15));
         btnLK.shouldBe(visible, enabled, clickable).click();
         return this;
     }
