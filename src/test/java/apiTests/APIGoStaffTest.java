@@ -19,7 +19,7 @@ import java.util.Map;
 import static io.restassured.RestAssured.given;
 
 @Tag("API")
-public class APIGoStaffTest extends TestBaseApi{
+public class APIGoStaffTest {
 
     @BeforeAll
     public static void setUp(){
