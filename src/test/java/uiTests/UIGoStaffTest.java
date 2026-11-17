@@ -17,12 +17,12 @@ public class UIGoStaffTest extends BaseTest {
     GoStaffMainPage goStaffMainPage = new GoStaffMainPage();
 
     @BeforeAll
-    public static void setWindowBrowser(){
+    public static void setWindowBrowser() {
         Configuration.browserSize = "1920x1080";
     }
 
     @BeforeEach
-    public void openPage(){
+    public void openPage() {
         Selenide.open("https://staff-go.ru");
         WebDriverRunner.getWebDriver().manage().window().maximize();
     }
@@ -30,7 +30,7 @@ public class UIGoStaffTest extends BaseTest {
     @Test
     @DisplayName("Восстановление пароля")
     @Severity(SeverityLevel.NORMAL)
-    public void resetPasswordTest(){
+    public void resetPasswordTest() {
         String extendedEmail = "test@mail.ru";
         String expectedText = "Сообщение успешно отправлено на указанный электронный адрес";
         goStaffMainPage.resetLKTest()
@@ -43,7 +43,7 @@ public class UIGoStaffTest extends BaseTest {
     @Test
     @DisplayName("Изменение темы страницы на тёмную")
     @Severity(SeverityLevel.MINOR)
-    public void switchThemeTest(){
+    public void switchThemeTest() {
         String color = "dark";
         String propertyName = "color-scheme";
         goStaffMainPage.listTopics()
@@ -55,7 +55,7 @@ public class UIGoStaffTest extends BaseTest {
     @CsvSource({"Медсестра", "Горничная", "Бармен"})
     @DisplayName("Поиск вакансий")
     @Severity(SeverityLevel.NORMAL)
-    public void searchTest(String text){
+    public void searchTest(String text) {
         int actualCount= goStaffMainPage.openVacanciesPage()
                 .clickBtnSearch()
                 .searchText(text)
@@ -66,7 +66,7 @@ public class UIGoStaffTest extends BaseTest {
     @Test
     @DisplayName("Количество просмотров новости")
     @Severity(SeverityLevel.MINOR)
-    public void countViewsInNewsTest(){
+    public void countViewsInNewsTest() {
         goStaffMainPage.openNewsFeedPage()
                 .clickBtnNews()
                 .assertGetPageViewsCount();
@@ -75,7 +75,7 @@ public class UIGoStaffTest extends BaseTest {
     @Test
     @DisplayName("Настройка фильтров для поиска")
     @Severity(SeverityLevel.NORMAL)
-    public void filterActivityTest(){
+    public void filterActivityTest() {
         String actualActivity = "Рестораны и общепит";
         String actualRegion = "Краснодарский край";
         int actualCountSearch = goStaffMainPage.openVacanciesPage()
@@ -90,7 +90,7 @@ public class UIGoStaffTest extends BaseTest {
     @Test
     @DisplayName("Обязательность заполнения логина")
     @Severity(SeverityLevel.MINOR)
-    public void registrationTest(){
+    public void registrationTest() {
         String errorText = "Обязательное поле";
         goStaffMainPage.resetLKTest()
                 .clickRegister()
