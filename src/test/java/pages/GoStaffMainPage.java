@@ -55,13 +55,13 @@ public class GoStaffMainPage {
     }
 
     public GoStaffMainPage listTopics(){
-        fieldCircles.should(visible,enabled);
-        btnTheme.click();
+        fieldCircles.shouldBe(visible, Duration.ofSeconds(15));
+        btnTheme.shouldBe(visible, enabled, clickable).click();
         return this;
     }
 
     public GoStaffMainPage darkTheme(){
-        btnDarkTheme.click();
+        btnDarkTheme.shouldBe(visible, enabled, clickable).click();
         return this;
     }
 
