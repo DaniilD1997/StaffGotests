@@ -23,14 +23,14 @@ public class GoStaffMainPage {
     private SelenideElement fieldPassword = $x("//input[@type=\"password\"]");
     private SelenideElement btnSignUp = $x("//button[@class=\"v-btn v-btn--block v-btn--disabled v-theme--light bg-primary v-btn--density-default v-btn--size-default v-btn--variant-elevated\"]");
     private SelenideElement errorRegisterEmail = $x("(//div[@class=\"v-messages\"]//div[text()='Обязательное поле'])[1]");
-    private SelenideElement fieldCircles = $x("//div[@class=\"v-col-sm-12 v-col-md-3 v-col-12\"]//a[@href=\"/vacancies\"]");
+    private SelenideElement fieldCircles = $x("//ul[@class=\"circles\"]");
 
     public GoStaffMainPage resetLKTest(){
-        fieldCircles.should(visible,enabled);
-        btnLK.click();
+        fieldCircles.should(visible, clickable);
+        btnLK.shouldBe(visible, enabled, clickable).click();
         return this;
-
     }
+
     public GoStaffMainPage clickResetPassword(){
         btnResetPassword.click();
         return this;
