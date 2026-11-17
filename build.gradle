@@ -28,8 +28,9 @@ tasks.register("myTags", Test.class) {
     testLogging {
         events "passed",  "skipped", "failed"
     }
-    systemProperty "selenide.remote", System.getProperty("host")
-    systemProperty "selenide.driverManagerEnabled", "false"
+    environment "host", System.getProperty("host")
+//    systemProperty "selenide.remote", System.getProperty("host")
+//    systemProperty "selenide.driverManagerEnabled", "false"
     String fullTags = System.getProperty("customTags")
     if (fullTags != null) {
         String[] tags = fullTags.split(",")
