@@ -1,0 +1,42 @@
+stages:
+  - tests
+  - allure
+
+variables:
+  JAVA_TOOL_OPTIONS: "-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8"
+
+Autotests-ui:
+  stage: tests
+  tags:
+    - windowsSelenideJob
+  allow_failure: true
+  before_script:
+    - docker-compose down --remove-orphans
+    - docker rm -f selenoid_gitlab_ci 2>$null
+    - docker rm -f selenoid_ui_gitlab_ci 2>$null
+    - docker rm -f autotestsContainers 2>$null
+    - $global:LASTEXITCODE = 0
+  script:
+    - docker-compose build
+    - docker-compose up --exit-code-from autotests
+  after_script:
+    - New-Item -ItemType Directory -Force -Path build/allure-results | Out-Null
+    - docker cp autotestsContainers:/usr/workspace/build/allure-results build/allure-results
+    - docker-compose stop
+  artifacts:
+    when: always
+    paths:
+      - build/allure-results
+
+Allure report:
+  stage: allure
+  tags:
+    - windowsSelenideJob
+  script:
+    - ./gradlew allureReport
+    - echo "Allure report link - https://${CI_PROJECT_NAMESPACE}.${CI_PAGES_DOMAIN}/-/${CI_PROJECT_NAME}/-/jobs/${CI_JOB_ID}/artifacts/build/reports/allure-report/allureReport/index.html"
+    - exit 0
+  artifacts:
+    when: always
+    paths:
+      - build/reports/allure-report/allureReport
