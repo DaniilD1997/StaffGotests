@@ -34,17 +34,16 @@ public class VacanciesPage {
     }
 
     public VacanciesPage searchText(String textSearch){
+        String oldText = countSearch.getText();
         searchString.sendKeys(textSearch);
-        countSearch.shouldHave(text("Найдена"), Duration.ofSeconds(10));
-
+        countSearch.shouldNotHave(Condition.text(oldText), Duration.ofSeconds(10));
         return this;
     }
 
     public int actualCountSearch(){
        String textVacancies = countSearch.getText();
        String textCountVacancies = textVacancies.replaceAll("\\D+","");
-       int actualCountVacancies = Integer.parseInt(textCountVacancies);
-       return actualCountVacancies;
+       return Integer.parseInt(textCountVacancies);
     }
 
     public VacanciesPage setFilterIncome(){
